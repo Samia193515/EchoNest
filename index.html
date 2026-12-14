@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>EcoNest – AI Sustainable Home Decor Advisor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css"></head>
+<body>
+<div class="auth" id="auth" hidden data-mode="login"><div class="auth-card">
+  <div class="auth-brand"><svg viewBox="0 0 64 64" class="logo"><path d="M6 32 32 8l26 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 30v24h36V30" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M32 50c-9 0-13-7-12-14 8-1 13 3 12 14Zm0 0c9 0 13-7 12-14-8-1-13 3-12 14Z" fill="#9be3a9"/></svg><h1>EcoNest</h1><p>Design Better. Live Greener.</p></div>
+  <div class="auth-tabs"><button type="button" id="tabLogin" class="on">Log in</button><button type="button" id="tabReg">Create account</button></div>
+  <form id="loginForm" class="af" autocomplete="on"><label class="lbl">Email</label><input type="email" id="lEmail" required autocomplete="username" maxlength="120">
+    <label class="lbl">Password</label><div class="pw"><input type="password" id="lPw" required autocomplete="current-password" maxlength="128"><button type="button" class="pwEye" tabindex="-1" title="Show / hide">👁</button></div>
+    <button class="btn" id="lBtn" type="submit">Log in →</button></form>
+  <form id="regForm" class="af" autocomplete="on"><label class="lbl">Full name</label><input id="rName" required minlength="2" maxlength="60" autocomplete="name">
+    <label class="lbl">Email</label><input type="email" id="rEmail" required maxlength="120" autocomplete="email">
+    <label class="lbl">Phone <small>(optional)</small></label><input type="tel" id="rPhone" maxlength="20" autocomplete="tel">
+    <label class="lbl">Password</label><div class="pw"><input type="password" id="rPw" required minlength="8" maxlength="128" autocomplete="new-password"><button type="button" class="pwEye" tabindex="-1" title="Show / hide">👁</button></div>
+    <div class="pwm"><i id="pwBar"></i></div><small id="pwTxt"></small>
+    <label class="lbl">Confirm password</label><input type="password" id="rPw2" required maxlength="128" autocomplete="new-password">
+    <button class="btn" id="rBtn" type="submit">Create my account →</button></form>
+  <p class="auth-err" id="authErr" role="alert"></p>
+  <small class="auth-note">🔒 Your password is stored encrypted (never as plain text). Only you and the site admin can see your account details.</small>
+</div></div>
+<div class="app" hidden>
+<aside class="sb" id="sb">
+  <a class="brand" href="#" data-go="home"><svg viewBox="0 0 64 64" class="logo"><path d="M6 32 32 8l26 24" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 30v24h36V30" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round"/><path d="M32 50c-9 0-13-7-12-14 8-1 13 3 12 14Zm0 0c9 0 13-7 12-14-8-1-13 3-12 14Z" fill="#9be3a9"/></svg><b id="brand"></b><small>Design Better. Live Greener.</small></a>
+  <nav id="nav"></nav>
+  <div class="go"><span>🌿</span><b>Go Green</b><small>A Sustainable Home<br>A Healthier Planet ♡</small></div>
+</aside>
+<div class="main">
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+    <div class="search"><span>🔍</span><input id="q" placeholder="Search for materials, plants or decor ideas..."></div>
+    <div class="top-r"><div class="themes" id="themes" title="Change colours"></div>
+      <button class="bell" id="bell" title="Smart Check notices">🔔<i id="bellN" hidden>0</i></button>
+      <button class="me" data-go="settings"><span class="av" id="av">F</span><b id="meName">Friend</b> ▾</button><button class="btn sm ghost" id="logout" title="Log out">⎋ Log out</button></div>
+  </header>
+  <ol class="stepper" id="stepper" hidden><li>Your room</li><li>Your taste</li><li>Ideas</li><li>3D preview</li><li>Plan</li></ol>
+<main>
+
+<!-- DASHBOARD -->
+<section class="view" id="home">
+  <div class="stats4" id="stats"></div>
+  <div class="welcome"><div><h1>Welcome back, <span id="wName">Friend</span>! 🌿</h1><p>Let's create a beautiful and sustainable home together. Tell us about your room and EcoNest will plan it — even when your first idea isn't the best one.</p>
+    <div class="row"><button class="btn" data-go="room">Get Personalized Recommendations →</button><button class="btn ghost" id="expertHome">🧠 Surprise me with Expert's idea</button></div></div></div>
+  <div class="two">
+    <div class="card"><div class="ch"><h3>🏠 Start with a room</h3><a href="#" data-go="saved">View saved →</a></div><div class="rooms3" id="roomCards"></div></div>
+    <div class="card impact"><div class="ch"><h3>🌿 Sustainability Impact</h3></div><div class="ringrow"><div class="ring sm"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="rb"/><circle cx="50" cy="50" r="42" class="rf" id="homeRing"/></svg><div><b id="homeScore">0%</b><small>Eco Friendly</small></div></div>
+      <ul class="ticks"><li>Sustainable Materials</li><li>Energy Efficient Lighting</li><li>Indoor Plants</li><li>Reduced Waste</li></ul></div><div class="kind">💚 <b id="kindTxt">Make your first plan to see your impact!</b></div></div>
+  </div>
+  <div class="ch pad"><h3>✨ 12 smart helpers working for you</h3></div><div class="feats" id="feats"></div>
+</section>
+
+<!-- STEP 1 -->
+<section class="view" id="room"><div class="narrow">
+  <h2 class="pt">Which room are we decorating?</h2><p class="sub">Step 1 of 5 — pick a room, its size and the look you like.</p>
+  <div class="card"><label class="lbl">Pick your room</label><div class="opts" id="roomType"></div>
+    <div class="grid2"><div><label class="lbl">Length (feet)</label><input type="number" id="len" min="5" max="40"></div><div><label class="lbl">Width (feet)</label><input type="number" id="wid" min="5" max="40"></div></div>
+    <div class="area">Room size: <b id="area"></b> sq ft</div>
+    <label class="lbl">What look do you like?</label><div class="opts" id="styleOpts"></div></div>
+  <div class="actions"><button class="btn ghost" data-go="home">← Back</button><button class="btn" data-go="prefs">Next →</button></div>
+</div></section>
+
+<!-- STEP 2 -->
+<section class="view" id="prefs"><div class="narrow">
+  <h2 class="pt">Tell us what you like</h2><p class="sub">Step 2 of 5 — don't worry if you're unsure. EcoNest will double-check your answers and suggest better ones.</p>
+  <div class="card"><label class="lbl">How much sunlight comes into this room?</label><div class="opts" id="lightOpts"></div>
+    <label class="lbl">How much time can you give to plants?</label><div class="opts chips" id="careOpts"></div>
+    <label class="lbl">What matters most to you? <small>(pick as many as you like)</small></label><div class="opts chips" id="goalOpts"></div>
+    <label class="lbl">Wall colour you like <small>(optional)</small></label><div class="opts chips" id="wallOpts"></div>
+    <label class="lbl">How much can you spend? <b class="money" id="budgetOut"></b></label><input type="range" id="budget" class="range">
+    <label class="lbl">What do you already have at home? <small>(we will find ways to reuse it)</small></label><div class="opts chips" id="ownOpts"></div></div>
+  <div class="actions"><button class="btn ghost" data-go="room">← Back</button><button class="btn" id="genBtn">✨ Show me ideas</button></div>
+</div></section>
+
+<!-- STEP 3 -->
+<section class="view" id="results">
+  <div class="phead"><span class="pi">🍃</span><div><h2>Sustainable Decor Recommendations</h2><p class="sub" id="resSub">Personalized ideas for an eco-friendly and stylish home!</p></div>
+    <div class="scorebox"><b>Your Sustainability Score</b><div class="ringrow"><div class="ring xs"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" class="rb"/><circle cx="50" cy="50" r="42" class="rf" id="ringF"/></svg><div><b id="scoreN">0</b></div></div><div><b id="grade"></b><small id="selInfo"></small></div></div></div></div>
+  <div class="modes"><button class="mode" id="mMine">✨ Best for my answers</button><button class="mode lav" id="mExpert">🧠 EcoNest's best idea</button><button class="mode ghost" id="mClear">Clear all</button></div>
+  <div class="banner" id="sugBox" hidden></div><div class="checks" id="checks"></div>
+  <div class="pills" id="tabs"></div>
+  <div class="cards" id="items"></div>
+  <div class="tipbar"><span>💡</span><b>Tip: Choose sustainable materials and indoor plants to create a healthier and greener home!</b><button class="btn sm dark" data-go="demo">See my room in 3D →</button></div>
+  <div class="actions"><button class="btn ghost" data-go="prefs">← Change my answers</button><div class="kvs"><span>Cost <b class="money" id="selCost"></b> of <b id="selBud"></b></span></div></div>
+</section>
+
+<!-- STEP 4 -->
+<section class="view" id="demo">
+  <div class="phead"><span class="pi">🧊</span><div><h2>Room Makeover — 3D Preview</h2><p class="sub">Drag to turn the room, scroll to zoom. Not happy? Change anything on the right.</p></div>
+    <div class="row"><button class="btn ghost" id="sugBtn2">✨ Suggest again</button><button class="btn" data-go="plan">Looks good → Plan</button></div></div>
+  <div class="modes"><button class="mode" id="dMine">✨ Best for my answers</button><button class="mode lav" id="dExpert">🧠 EcoNest's best idea</button></div>
+  <div class="banner" id="sugBox2" hidden></div>
+  <div class="demo-grid">
+    <div class="card stage"><div class="cvw"><canvas id="cv"></canvas><div class="cvmsg" id="cvmsg"></div></div>
+      <div class="ctl"><button id="rotL">⟲ Left</button><button id="rotR">Right ⟳</button><button id="zIn">＋ Zoom</button><button id="zOut">－ Zoom</button><button id="viewTop">⬇ Top</button><button id="viewReset">Reset</button><button id="autoR">▶ Auto-turn</button></div>
+      <div class="legend" id="legend"></div></div>
+    <div class="panel">
+      <div class="card"><h3 class="h3">Wall colour</h3><div class="sw" id="wallSw"></div><h3 class="h3">Floor</h3><div class="sw" id="floorSw"></div></div>
+      <div class="card"><h3 class="h3">In your room <small id="demoCost"></small></h3><div id="demoList"></div><h3 class="h3">Add something</h3><div class="opts chips" id="addMore"></div></div>
+      <div class="actions" style="margin-top:0"><button class="btn ghost" data-go="results">← All ideas</button><button class="btn ghost" data-go="prefs">Change answers</button></div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP 5 -->
+<section class="view" id="plan">
+  <div class="phead"><span class="pi">✨</span><div><h2>Room Makeover & Budget Planner</h2><p class="sub">Step 5 of 5 — check the numbers, read the smart insights, then save.</p></div><button class="btn dark" id="saveTop">Save Plan ♡</button></div>
+  <div class="plan-grid"><div><div class="card" id="planBody"></div><div class="card" id="insights"></div></div>
+    <div><div class="card"><h3 class="h3">Before → After</h3><div class="ba"><div><img src="img/before.jpg" alt=""><span>Before</span></div><div><img src="img/after.jpg" alt=""><span class="g">After</span></div></div><small>Example from the proposal. Use the 3D preview for your own room.</small></div>
+      <div class="card save"><label class="lbl">Name this design</label><div class="row"><input id="planName" placeholder="e.g. Cozy Green Bedroom"><button class="btn" id="saveBtn">💾 Save design</button></div></div>
+      <div class="actions" style="margin-top:0"><button class="btn ghost" data-go="demo">← 3D room</button><button class="btn ghost" data-go="saved">Saved plans</button></div></div></div>
+</section>
+
+<!-- SAVED -->
+<section class="view" id="saved">
+  <div class="phead"><span class="pi">🔖</span><div><h2>Saved Plans</h2><p class="sub">Tick two designs to compare side by side.</p></div><div class="row"><button class="btn ghost" id="cmpBtn" disabled>Compare selected</button><button class="btn" data-go="room">+ New design</button></div></div>
+  <div class="saved-grid" id="savedGrid"></div><div id="compare"></div>
+</section>
+
+<!-- ADMIN -->
+<section class="view" id="admin">
+  <div class="phead"><span class="pi">🛡️</span><div><h2>Admin Panel</h2><p class="sub">All registered users and their saved designs. Passwords are never visible — not even to you.</p></div><button class="btn ghost" id="admRefresh">↻ Refresh</button></div>
+  <div class="stats4" id="admStats"></div>
+  <div class="card"><div class="row adm-tools"><input id="admSearch" placeholder="Search name, email or phone..."><select id="admFilter"><option value="all">All users</option><option value="active">Active</option><option value="disabled">Disabled</option><option value="admin">Admins</option></select></div>
+    <div class="tw"><table class="adm"><thead><tr><th>Name</th><th>Email</th><th>Phone</th><th>Joined</th><th>Last login</th><th>Plans</th><th>Status</th><th></th></tr></thead><tbody id="admRows"></tbody></table></div></div>
+  <div class="card"><h3 class="h3 first">🕒 Recent activity</h3><div class="tw"><table class="adm"><thead><tr><th>Time</th><th>Who</th><th>Event</th><th>IP</th></tr></thead><tbody id="admLogs"></tbody></table></div></div>
+</section>
+
+<!-- SETTINGS / HELP -->
+<section class="view" id="settings"><div class="narrow"><h2 class="pt">Settings</h2><p class="sub">Make EcoNest yours.</p>
+  <div class="card"><label class="lbl">Your name</label><input id="nameIn" placeholder="Your name"><label class="lbl">Colour theme</label><div class="opts chips" id="themeOpts"></div>
+  <label class="lbl">Saved designs</label><button class="btn ghost" id="wipe">🗑 Delete all saved designs</button></div>
+  <div class="card"><h3 class="h3 first">🔐 Account &amp; security</h3><label class="lbl">Email</label><input id="accEmail" disabled>
+  <label class="lbl">Change password</label><div class="grid2"><input type="password" id="pwCur" placeholder="Current password" autocomplete="current-password"><input type="password" id="pwNew" placeholder="New password (8+ chars, letter + number)" autocomplete="new-password"></div>
+  <div class="row" style="margin-top:12px"><button class="btn" id="pwBtn">Update password</button><button class="btn ghost" id="logout2">⎋ Log out</button></div></div>
+</div></section>
+<section class="view" id="help"><div class="narrow"><h2 class="pt">Help & Support</h2><p class="sub">How EcoNest works.</p>
+  <div class="card help"><ol><li><b>Tell us about your room</b> — type, size, sunlight, budget and what you own.</li><li><b>Get ideas</b> — eco things, plants, lights, reuse ideas and sunlight tips.</li><li><b>Smart Check</b> — EcoNest warns you when an answer may not work (for example dark walls in a dark room) and can fix it in one tap.</li><li><b>Expert's best idea</b> — one tap builds the plan EcoNest thinks is best for that kind of room, whatever you chose.</li><li><b>See it in 3D</b> — swap, remove or add things and change wall & floor colours.</li><li><b>Plan & save</b> — budget, energy saving, colour palette and plant-care calendar.</li></ol><p><small>Prices and scores are estimates for planning only. EcoNest does not replace professional interior, electrical or structural advice.</small></p></div></div></section>
+</main>
+<footer>© <span id="yr"></span> <span id="brand2"></span> · Team EcoNova · Planning guidance & estimated prices only.</footer>
+</div></div>
+<div class="modal" id="modal" hidden><div class="mbox" id="mbox"></div></div>
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="js/boot.js"></script>
+<script src="js/data.js"></script><script src="js/scene3d.js"></script><script src="js/auth.js"></script><script src="js/app.js"></script>
+</body></html>
